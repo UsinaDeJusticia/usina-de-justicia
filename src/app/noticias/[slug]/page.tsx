@@ -203,6 +203,7 @@ export default async function NoticiaArticlePage({ params }: SlugPageProps) {
                 sizes="(max-width: 768px) 100vw, 800px"
                 className="object-cover"
                 priority
+                fetchPriority="high"
               />
             </div>
           )}
