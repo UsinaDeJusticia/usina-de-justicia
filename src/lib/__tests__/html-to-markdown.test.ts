@@ -124,8 +124,8 @@ describe('htmlToMarkdown', () => {
   it('separa <span> adyacentes (pares etiqueta/valor de /donar)', () => {
     // En el HTML no hay espacio entre los dos spans: lo da el CSS.
     assert.equal(
-      htmlToMarkdown('<div><span>CBU</span><span>0170035020000001904442</span></div>'),
-      'CBU 0170035020000001904442'
+      htmlToMarkdown('<div><span>CBU</span><span>0170035020000001109038</span></div>'),
+      'CBU 0170035020000001109038'
     )
   })
 

@@ -99,7 +99,7 @@ export default function DonarPage() {
               <div className="space-y-3 text-body text-grey-700">
                 <div className="flex justify-between py-2 border-b border-grey-200">
                   <span className="text-grey-500">Titular</span>
-                  <span className="font-bold text-ink">USINA DE JUSTICIA - ARGENTINA ASOCIACIÓN</span>
+                  <span className="font-bold text-ink">USINA DE JUSTICIA – ARGENTINA ASOCIACIÓN</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-grey-200">
                   <span className="text-grey-500">CUIT</span>
@@ -111,15 +111,15 @@ export default function DonarPage() {
                 </div>
                 <div className="flex justify-between py-2 border-b border-grey-200">
                   <span className="text-grey-500">Cuenta corriente en pesos</span>
-                  <span className="font-bold text-ink">035-019044/4</span>
+                  <span className="font-bold text-ink">20-035-011090/3</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-grey-200">
                   <span className="text-grey-500">CBU</span>
-                  <span className="font-bold text-ink">0170035020000001904442</span>
+                  <span className="font-bold text-ink">0170035020000001109038</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="text-grey-500">Alias</span>
-                  <span className="font-bold text-ink">USINA.JUSTICIA.ARG</span>
+                  <span className="font-bold text-ink">USINA.DE.JUSTICIA</span>
                 </div>
               </div>
             </div>
