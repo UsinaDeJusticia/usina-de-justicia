@@ -360,11 +360,11 @@ Estas mejoras aplican a archivos ya implementados y deberían hacerse en un paso
 - MercadoPago (donaciones únicas y suscripciones)
 - Presets: $10.000, $15.000, $20.000, $25.000, $30.000, $40.000, $50.000, $60.000, $70.000
 - Banco: BBVA BANCO FRANCÉS
-- Cuenta corriente pesos: 035-019044/4
-- Titular: USINA DE JUSTICIA - ARGENTINA ASOCIACIÓN
+- Cuenta corriente pesos: 20-035-011090/3
+- Titular: USINA DE JUSTICIA – ARGENTINA ASOCIACIÓN
 - CUIT: 30-71540108-4
-- CBU: 0170035020000001904442
-- ALIAS: USINA.JUSTICIA.ARG
+- CBU: 0170035020000001109038
+- ALIAS: USINA.DE.JUSTICIA
 
 ### Bugs/mejoras visuales detectados:
 - [ ] Artículo destacado en home sin imagen muestra espacio vacío (usar extractFirstImage como fallback)
