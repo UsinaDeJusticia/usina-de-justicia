@@ -1,6 +1,6 @@
 import { generatePageMetadata, homeLanguageAlternates } from '@/lib/metadata'
 import { getArticulosBySection, getArticulosByTagSlug } from '@/lib/wordpress'
-import { armarPortada } from '@/lib/portada'
+import { armarPortada, bajadaCompleta } from '@/lib/portada'
 import { Cabecera, EnlaceNota, Foto, Meta } from '@/components/home/Piezas'
 import { ListaMedios } from '@/components/home/ListaMedios'
 import { Testimonios } from '@/components/home/Testimonios'
@@ -61,11 +61,11 @@ export default async function Home() {
               className="-mx-4 aspect-video md:mx-0"
               priority
             />
-            <Meta nota={principal} rotulo={principal.categoria.nombre} className="mt-3.5" />
+            <Meta nota={principal} rotulo={principal.categoria.nombre} className="mb-2 mt-3.5" />
             <h2 className="font-titular text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-pretty">
               <EnlaceNota nota={principal} />
             </h2>
-            {principal.extracto && <p className={`${bajada} text-lg`}>{principal.extracto}</p>}
+            {principal.extracto && <p className={`${bajada} text-lg`}>{bajadaCompleta(principal.extracto)}</p>}
           </article>
 
           <div className="md:border-l md:border-grey-300 md:pl-7">
@@ -139,7 +139,7 @@ export default async function Home() {
                 <h3 className={`${titulo} leading-[1.14] ${i === 0 ? 'text-[1.625rem] sm:text-[2rem]' : 'text-[1.4375rem]'}`}>
                   <EnlaceNota nota={nota} />
                 </h3>
-                {nota.extracto && <p className={bajada}>{nota.extracto}</p>}
+                {nota.extracto && <p className={bajada}>{bajadaCompleta(nota.extracto)}</p>}
               </article>
             ))}
           </div>

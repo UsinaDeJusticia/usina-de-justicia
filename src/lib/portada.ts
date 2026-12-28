@@ -43,6 +43,13 @@ function destaqueVigente(nota: Articulo, hoy: string): boolean {
   })
 }
 
+/** El extracto llega cortado por largo («…caso concreto. Qué...»). En la
+ * portada se muestra hasta la última oración completa, si hay alguna. */
+export function bajadaCompleta(extracto: string): string {
+  if (!/(\.\.\.|…)$/.test(extracto)) return extracto
+  return /^[\s\S]*\p{L}{4,}\.(?=\s+[\p{Lu}¿¡«"])|^[\s\S]*\d\.(?=\s+[\p{Lu}¿¡«"])/u.exec(extracto)?.[0] ?? extracto
+}
+
 export function armarPortada(notas: NotasPorSeccion, ahora: Date = new Date()): Portada {
   const hoy = fechaArgentina.format(ahora)
   const usadas = new Set<string>()

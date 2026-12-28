@@ -76,7 +76,7 @@ export function Header() {
       {/* Fuera del <header>: si no, `sticky` se soltaría al terminar el encabezado. */}
       <nav aria-label="Secciones" className="sticky top-0 z-50 border-y border-ink bg-white text-body font-bold">
         <div className="mx-auto flex max-w-[1240px] items-stretch justify-between gap-2.5 pl-4 md:gap-4 md:px-8">
-          <ul className="flex min-w-0 gap-x-[22px] overflow-x-auto [scrollbar-width:none] lg:gap-x-[30px]">
+          <ul className="flex min-w-0 gap-x-4 sm:gap-x-[22px] overflow-x-auto [scrollbar-width:none] lg:gap-x-[30px]">
             {siteConfig.secciones.map(({ href, label }) => {
               const actual = pathname === href
               return (
@@ -94,7 +94,7 @@ export function Header() {
           </ul>
           <Link
             href={help.href}
-            className="flex shrink-0 items-center bg-navy-700 px-4 text-white hover:bg-navy-900 hover:text-white hover:no-underline focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-white"
+            className="flex shrink-0 items-center bg-navy-700 px-3 text-white sm:px-4 hover:bg-navy-900 hover:text-white hover:no-underline focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-white"
           >
             {help.label}
           </Link>

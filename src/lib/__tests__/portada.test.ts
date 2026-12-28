@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { armarPortada, type NotasPorSeccion } from '../portada.ts'
+import { armarPortada, bajadaCompleta, type NotasPorSeccion } from '../portada.ts'
 import type { Articulo } from '../../types/index.ts'
 
 function nota(slug: string, fecha: string, extra: Partial<Articulo> = {}): Articulo {
@@ -18,6 +18,15 @@ const vacia: NotasPorSeccion = {
   destacadas: [], historias: [], acompanamiento: [], incidencia: [], prensa: [], enLosMedios: [],
 }
 const ahora = new Date('2026-12-27T15:00:00Z')
+
+describe('bajadaCompleta', () => {
+  it('corta en la última oración completa y no confunde abreviaturas', () => {
+    assert.equal(bajadaCompleta('Baja en un caso concreto. Qué...'), 'Baja en un caso concreto.')
+    assert.equal(bajadaCompleta('El tope que fija la Ley 27.801. Desde Usina...'), 'El tope que fija la Ley 27.801.')
+    assert.equal(bajadaCompleta('Denunció al Juzgado N.º 3 de la Dra. Pérez...'), 'Denunció al Juzgado N.º 3 de la Dra. Pérez...')
+    assert.equal(bajadaCompleta('Texto entero. Sin cortar.'), 'Texto entero. Sin cortar.')
+  })
+})
 
 describe('armarPortada', () => {
   it('pone en tapa la nota propia más reciente y no repite notas entre bloques', () => {
