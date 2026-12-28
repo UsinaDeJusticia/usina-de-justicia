@@ -1,7 +1,9 @@
 import { generatePageMetadata, homeLanguageAlternates } from '@/lib/metadata'
 import { getArticulosBySection, getArticulosByTagSlug } from '@/lib/wordpress'
+import { getHechosRecientes } from '@/lib/mapa'
 import { armarPortada, bajadaCompleta } from '@/lib/portada'
 import { Cabecera, EnlaceNota, Foto, Meta } from '@/components/home/Piezas'
+import { HechosDelMapa } from '@/components/home/HechosDelMapa'
 import { ListaMedios } from '@/components/home/ListaMedios'
 import { Testimonios } from '@/components/home/Testimonios'
 
@@ -40,7 +42,8 @@ const bajada = 'mt-2 max-w-[64ch] text-base leading-normal text-grey-800'
 const titulo = 'font-titular font-semibold tracking-[-0.008em] text-pretty'
 
 export default async function Home() {
-  const { principal, ultimas, casos, leyes, prensa, enLosMedios } = await cargarPortada()
+  const [portada, hechos] = await Promise.all([cargarPortada(), getHechosRecientes()])
+  const { principal, ultimas, casos, leyes, prensa, enLosMedios } = portada
 
   return (
     <>
@@ -112,6 +115,8 @@ export default async function Home() {
       )}
 
       <Testimonios />
+
+      <HechosDelMapa hechos={hechos} />
 
       {leyes.length > 0 && (
         <section aria-labelledby="leyes-titulo" className={`${contenedor} pb-8 pt-9`}>

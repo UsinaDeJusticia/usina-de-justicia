@@ -75,6 +75,7 @@ export const siteConfig = {
     formacion: [
       { label: 'Formación e investigación', href: '/formacion-e-investigacion' },
       { label: 'IVUJUS', href: 'https://ivujus.org.ar/' },
+      { label: 'Mapa del delito', href: 'https://mapa-delito-usina.vercel.app' },
       { label: 'Informes y guías', href: '/recursos' },
       { label: 'Todas las noticias', href: '/noticias' },
       { label: 'Archivo de publicaciones', href: '/observatorio' },
