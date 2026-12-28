@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { formatDate } from '@/lib/utils'
+import { nombreDelMedio } from '@/lib/medio'
 import type { Articulo } from '@/types'
 
 /**
@@ -15,7 +16,7 @@ import type { Articulo } from '@/types'
  * solo queda sin la columna del nombre del medio.
  */
 export function MencionCard({ articulo }: { articulo: Articulo }) {
-  const medio = articulo.tags[0]?.nombre
+  const medio = nombreDelMedio(articulo.tags)
 
   return (
     <article className="flex flex-col sm:flex-row gap-2 sm:gap-6 sm:items-start py-[18px] border-b border-grey-100 last:border-b-0">

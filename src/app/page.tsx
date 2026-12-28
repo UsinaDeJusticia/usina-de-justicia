@@ -127,14 +127,12 @@ export default async function Home() {
                 key={nota.slug}
                 className={i === 0 ? 'sm:col-span-2 lg:col-span-1' : 'border-t border-grey-300 pt-3.5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0'}
               >
-                {i === 0 && (
-                  <Foto
-                    imagen={nota.imagenDestacada}
-                    ancho={768}
-                    sizes="(min-width: 1024px) 580px, 100vw"
-                    className="mb-2.5 aspect-[8/5]"
-                  />
-                )}
+                <Foto
+                  imagen={nota.imagenDestacada}
+                  ancho={i === 0 ? 768 : 480}
+                  sizes={i === 0 ? '(min-width: 1024px) 580px, 100vw' : '(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw'}
+                  className="mb-2.5 aspect-[8/5]"
+                />
                 <Meta nota={nota} />
                 <h3 className={`${titulo} leading-[1.14] ${i === 0 ? 'text-[1.625rem] sm:text-[2rem]' : 'text-[1.4375rem]'}`}>
                   <EnlaceNota nota={nota} />

@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { armarPortada, bajadaCompleta, type NotasPorSeccion } from '../portada.ts'
+import { nombreDelMedio } from '../medio.ts'
 import type { Articulo } from '../../types/index.ts'
 
 function nota(slug: string, fecha: string, extra: Partial<Articulo> = {}): Articulo {
@@ -70,5 +71,14 @@ describe('armarPortada', () => {
 
   it('no falla sin notas', () => {
     assert.equal(armarPortada(vacia, ahora).principal, undefined)
+  })
+})
+
+describe('nombreDelMedio', () => {
+  const tag = (slug: string, nombre = slug) => ({ id: slug, slug, nombre })
+  it('ignora las etiquetas que fijan la nota en la portada', () => {
+    assert.equal(nombreDelMedio([tag('destacado-portada'), tag('destacado-hasta-2026-12-31'), tag('infobae', 'Infobae')]), 'Infobae')
+    assert.equal(nombreDelMedio([tag('destacado-portada')]), undefined)
+    assert.equal(nombreDelMedio([tag('tn', 'TN'), tag('destacado-portada')]), 'TN')
   })
 })

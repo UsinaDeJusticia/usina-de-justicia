@@ -17,6 +17,7 @@ import {
 } from '@/lib/wordpress'
 import { ARTICULOS_PER_PAGE } from '@/lib/pagination'
 import { SITE_SECTIONS } from '@/types/wordpress'
+import { nombreDelMedio } from '@/lib/medio'
 import type { SiteSection } from '@/types/wordpress'
 import { Badge } from '@/components/ui/Badge'
 import { ArticleCard } from '@/components/noticias/ArticleCard'
@@ -101,7 +102,7 @@ export async function NoticiasListView({ page }: { page: number }) {
       mediosOutlets = [
         ...new Set(
           mediosResponse.data
-            .map((a) => a.tags[0]?.nombre)
+            .map((a) => nombreDelMedio(a.tags))
             .filter((nombre): nombre is string => Boolean(nombre))
         ),
       ]

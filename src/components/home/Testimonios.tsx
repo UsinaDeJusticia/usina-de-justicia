@@ -1,8 +1,9 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { Cabecera } from './Piezas'
 
 // Portado de design-system/home/Testimonios.jsx. Copy aprobado (nombres,
-// fechas y jurisdicciones no se inventan ni se editan).
+// fechas y lugares no se inventan ni se editan).
 // Regla de contenido vinculante: nombre completo + mes/año del hecho,
 // nunca recortado.
 //
@@ -21,48 +22,58 @@ import { Cabecera } from './Piezas'
 // 3:4 se hicieron centrados en la cara, no al centro geométrico de la
 // imagen original (con sharp, ver commit) — varias fuentes son selfies o
 // primeros planos donde el centro geométrico no coincide con la cara.
-const testimonios = [
+//
+// Lugares (28-dic-2026): corregidos según la nota publicada de cada caso. Los
+// anteriores venían de la maqueta del design system y no coincidían.
+// Nadia Arrieta va sin enlace hasta que se corrija el título de su nota.
+const testimonios: Array<{ nombre: string; fecha: string; lugar: string; foto: string; nota?: string }> = [
   {
     nombre: 'Zoe Nerea Cortez',
     fecha: 'asesinada en marzo de 2020',
-    jurisdiccion: 'Santa Fe',
+    lugar: 'Monte Grande',
     foto: '/images/testimonios/zoe-nerea-cortez.jpg',
+    nota: 'caso-zoe-nerea',
   },
   {
     nombre: 'Pablo Flores',
     fecha: 'asesinado en octubre de 2020',
-    jurisdiccion: 'La Plata',
+    lugar: 'Virrey del Pino',
     foto: '/images/testimonios/pablo-flores.jpg',
+    nota: 'caso-pablo-flores',
   },
   {
     nombre: 'Lucinda Palavecino',
     fecha: 'asesinada en julio de 2020',
-    jurisdiccion: 'Tucumán',
+    lugar: 'Merlo',
     foto: '/images/testimonios/lucinda-palavecino.jpg',
+    nota: 'caso-lucinda-palavecino',
   },
   {
     nombre: 'Emiliano Pereyra Suárez',
     fecha: 'asesinado en agosto de 2019',
-    jurisdiccion: 'Córdoba',
+    lugar: 'Villa Luzuriaga',
     foto: '/images/testimonios/emiliano-pereyra-suarez.jpg',
+    nota: 'caso-emiliano-pereyra',
   },
   {
     nombre: 'Nadia Arrieta',
     fecha: 'asesinada en marzo de 2018',
-    jurisdiccion: 'Chaco',
+    lugar: 'Villa Tesei',
     foto: '/images/testimonios/nadia-arrieta.jpg',
   },
   {
     nombre: 'Jonathan Lucas Gómez',
     fecha: 'asesinado en marzo de 2020',
-    jurisdiccion: 'CABA',
+    lugar: 'Quilmes',
     foto: '/images/testimonios/jonathan-lucas-gomez.jpg',
+    nota: 'historia-de-jonathan-lucas-gomez',
   },
   {
     nombre: 'Isaías Aranda',
     fecha: 'asesinado en octubre de 2018',
-    jurisdiccion: 'Salta',
+    lugar: 'Florencio Varela',
     foto: '/images/testimonios/isaias-aranda.jpg',
+    nota: 'caso-isaias-aranda',
   },
 ]
 
@@ -80,15 +91,26 @@ export function Testimonios() {
         <ul
           tabIndex={0}
           aria-label="Personas recordadas"
-          className="flex gap-[18px] overflow-x-auto pb-3 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0"
+          className="flex gap-[18px] overflow-x-auto pb-3 [scrollbar-color:var(--color-navy-400)_transparent] [scrollbar-width:thin] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0"
         >
           {testimonios.map((t) => (
             <li key={t.nombre} className="w-[150px] shrink-0 lg:w-auto">
               {/* Ya vienen recortadas a este tamaño: sin pasar por el optimizador. */}
               <Image src={t.foto} alt={t.nombre} width={330} height={440} unoptimized className="aspect-[3/4] w-full object-cover" />
-              <p className="mb-1.5 mt-3 font-titular text-[1.1875rem] font-semibold leading-tight">{t.nombre}</p>
+              <p className="mb-1.5 mt-3 font-titular text-[1.1875rem] font-semibold leading-tight">
+                {t.nota ? (
+                  <Link
+                    href={`/noticias/${t.nota}`}
+                    className="text-white hover:text-white hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white"
+                  >
+                    {t.nombre}
+                  </Link>
+                ) : (
+                  t.nombre
+                )}
+              </p>
               <p className="text-body-sm leading-snug text-navy-200">{t.fecha}</p>
-              <p className="text-body-sm leading-snug text-navy-200">{t.jurisdiccion}</p>
+              <p className="text-body-sm leading-snug text-navy-200">{t.lugar}</p>
             </li>
           ))}
         </ul>

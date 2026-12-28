@@ -1,3 +1,4 @@
+import { nombreDelMedio } from '@/lib/medio'
 import type { Articulo } from '@/types'
 import { Cabecera, EnlaceNota, Meta } from './Piezas'
 
@@ -17,7 +18,7 @@ export function ListaMedios({ id, titulo, href, enlace, notas }: {
       <ul className="-mt-3 divide-y divide-grey-300">
         {notas.map((nota) => (
           <li key={nota.slug} className="py-3">
-            <Meta nota={nota} rotulo={nota.tags[0]?.nombre ?? nota.categoria.nombre} />
+            <Meta nota={nota} rotulo={nombreDelMedio(nota.tags) ?? nota.categoria.nombre} />
             <h3 className="font-titular text-[1.1875rem] font-semibold leading-snug text-pretty">
               <EnlaceNota nota={nota} />
             </h3>
