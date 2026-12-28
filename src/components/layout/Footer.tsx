@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { Facebook, Instagram } from 'lucide-react'
 import { siteConfig } from '@/lib/site-config'
 
@@ -19,77 +18,66 @@ const socialLinks: Array<{
 ]
 
 const footerColumns = [
-  { title: 'Institución', links: siteConfig.footerNav.institucion },
-  { title: 'Publicaciones', links: siteConfig.footerNav.publicaciones },
-  { title: 'Contacto', links: siteConfig.footerNav.contacto },
+  { title: 'Para las familias', links: siteConfig.footerNav.familias },
+  { title: 'La asociación', links: siteConfig.footerNav.asociacion },
+  { title: 'Formación y publicaciones', links: siteConfig.footerNav.formacion },
 ]
 
 const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-white border-t border-grey-200">
-      <div className="max-w-content mx-auto px-4 md:px-10 py-12 md:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(3,1fr)] gap-10">
-        <div>
-          <Link href="/" className={cnFocus('inline-flex no-underline rounded-xs')}>
-            <Image
-              src="/images/logo_uj.png"
-              alt={siteConfig.name}
-              width={172}
-              height={75}
-              className="h-11 w-auto"
-            />
-          </Link>
-          <p className="mt-3.5 text-body-sm text-grey-700 leading-relaxed max-w-[320px]">
-            Asociación Civil por los derechos de las víctimas de homicidio y femicidio.
+    <footer className="bg-navy-900 text-white">
+      <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-11 sm:grid-cols-2 md:px-8 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <section>
+          <h2 className="mb-2 font-titular text-xl font-semibold">{siteConfig.name}</h2>
+          <p className="mb-4 max-w-[46ch] leading-relaxed text-navy-100">
+            Es una asociación civil argentina. Acompañamos a familias de víctimas de homicidio y femicidio,
+            defendemos sus derechos y promovemos la formación en victimología. No recibimos subsidio del Estado.
           </p>
-        </div>
+          <Link
+            href={siteConfig.headerCta.donate.href}
+            className={cnFocus('inline-flex min-h-11 items-center rounded-xs bg-white px-[18px] font-bold text-navy-900 hover:bg-navy-100 hover:text-navy-900 hover:no-underline')}
+          >
+            {siteConfig.headerCta.donate.label}
+          </Link>
+        </section>
 
         {footerColumns.map((col) => (
-          <div key={col.title}>
-            <h2 className="text-[11px] font-bold tracking-[0.12em] uppercase text-navy-700 mb-3.5">
-              {col.title}
-            </h2>
-            <ul className="flex flex-col gap-2">
+          <nav key={col.title} aria-label={col.title}>
+            <h2 className="mb-2 font-titular text-xl font-semibold">{col.title}</h2>
+            <ul>
               {col.links.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    {...('external' in link && link.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    className={cnFocus(
-                      'text-body-sm text-grey-700 no-underline hover:text-navy-700 hover:underline hover:underline-offset-2 rounded-xs'
-                    )}
-                  >
+                  <Link href={link.href} className={cnFocus('block rounded-xs py-1.5 text-navy-100 hover:text-white')}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         ))}
       </div>
 
-      <div className="border-t border-grey-200">
-        <div className="max-w-content mx-auto px-4 md:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left text-caption text-grey-600">
+      <div className="border-t border-navy-700">
+        <div className="mx-auto max-w-[1240px] px-4 md:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left text-caption text-navy-100">
             © {currentYear} Asociación Civil Usina de Justicia · CABA, Argentina
             <span className="hidden sm:inline"> · </span>
             <br className="sm:hidden" />
             <Link
               href="/legal/privacidad"
-              className={cnFocus('text-grey-600 hover:text-navy-700 rounded-xs')}
+              className={cnFocus('text-navy-100 hover:text-white rounded-xs')}
             >
               Política de Privacidad
             </Link>{' '}
             ·{' '}
             <Link
               href="/legal/terminos"
-              className={cnFocus('text-grey-600 hover:text-navy-700 rounded-xs')}
+              className={cnFocus('text-navy-100 hover:text-white rounded-xs')}
             >
               Términos de Uso
             </Link>{' '}
@@ -97,7 +85,7 @@ export function Footer() {
             <Link
               href="/en"
               lang="en"
-              className={cnFocus('text-grey-600 hover:text-navy-700 rounded-xs')}
+              className={cnFocus('text-navy-100 hover:text-white rounded-xs')}
             >
               English
             </Link>
@@ -111,7 +99,7 @@ export function Footer() {
             del fondo. El pedido era real, solo que el problema no era de
             contenido sino de visibilidad.
           */}
-          <div className="flex items-center gap-5 text-navy-700">
+          <div className="flex items-center gap-5">
             {socialLinks.map(({ key, label, Icon }) => (
               <a
                 key={key}
@@ -120,7 +108,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label={`Seguinos en ${label}`}
                 title={label}
-                className={cnFocus('hover:text-navy-700 no-underline rounded-xs transition-colors duration-base ease-out')}
+                className={cnFocus('text-white hover:text-navy-200 no-underline rounded-xs transition-colors duration-base ease-out')}
               >
                 {Icon ? (
                   <Icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />

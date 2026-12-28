@@ -35,34 +35,22 @@ export const siteConfig = {
     ivujus: 'https://ivujus.org.ar/',
   },
 
+  // Los tres ejes de la asociación: los usan la página 404 y el índice en
+  // Markdown para agentes (/api/md). El menú visible es `secciones`.
   mainNav: [
-    {
-      label: 'Acompañamiento',
-      href: '/acompanamiento',
-      children: [
-        { label: 'Guías para familias', href: '/acompanamiento#guias' },
-        { label: 'Encuentros abiertos', href: '/encuentros' },
-        { label: 'Historias y testimonios', href: '/noticias/categoria/historias' },
-      ],
-    },
-    {
-      label: 'Incidencia',
-      href: '/incidencia',
-      children: [
-        { label: 'Propuestas legislativas e intervenciones judiciales', href: '/noticias/categoria/incidencia' },
-        { label: 'Informes y recursos', href: '/recursos' },
-        { label: 'Archivo de publicaciones', href: '/observatorio' },
-      ],
-    },
-    {
-      label: 'Formación e investigación',
-      href: '/formacion-e-investigacion',
-      children: [
-        { label: 'Cursos y diplomatura', href: 'https://ivujus.org.ar/es/formacion' },
-        { label: 'Publicaciones del IVUJUS', href: 'https://ivujus.org.ar/es/publicaciones' },
-        { label: 'Eventos académicos', href: 'https://ivujus.org.ar/es/simposios' },
-      ],
-    },
+    { label: 'Acompañamiento', href: '/acompanamiento' },
+    { label: 'Incidencia', href: '/incidencia' },
+    { label: 'Formación e investigación', href: '/formacion-e-investigacion' },
+  ],
+
+  // Secciones del diario (menú de todas las páginas).
+  secciones: [
+    { label: 'Historias', href: '/noticias/categoria/historias' },
+    { label: 'Acompañamiento', href: '/noticias/categoria/acompanamiento' },
+    { label: 'Incidencia', href: '/noticias/categoria/incidencia' },
+    { label: 'Prensa', href: '/noticias/categoria/prensa' },
+    { label: 'En los medios', href: '/noticias/categoria/en-los-medios' },
+    { label: 'Quiénes somos', href: '/nosotros' },
   ],
 
   headerCta: {
@@ -71,22 +59,25 @@ export const siteConfig = {
   },
 
   footerNav: {
-    institucion: [
-      { label: 'Nosotros', href: '/nosotros' },
+    familias: [
+      { label: 'Qué hacer en primer lugar', href: '/necesito-ayuda' },
+      { label: 'Acompañamiento', href: '/acompanamiento' },
+      { label: 'Guías para familias', href: '/acompanamiento#guias-para-familias' },
+      { label: 'Encuentros abiertos', href: '/encuentros' },
+    ],
+    asociacion: [
+      { label: 'Quiénes somos', href: '/nosotros' },
       { label: 'Equipo', href: '/nosotros/equipo' },
+      { label: 'Incidencia', href: '/incidencia' },
       { label: 'Transparencia institucional', href: '/nosotros/transparencia' },
-    ],
-    publicaciones: [
-      { label: 'Noticias', href: '/noticias' },
-      { label: 'Informes y guías', href: '/recursos' },
-      { label: 'Archivo de publicaciones', href: '/observatorio' },
-      { label: 'Prensa', href: '/noticias/categoria/prensa' },
-      { label: 'En los medios', href: '/noticias/categoria/en-los-medios' },
-    ],
-    contacto: [
       { label: 'Contacto', href: '/contacto' },
-      { label: 'Necesito ayuda', href: '/necesito-ayuda' },
-      { label: 'Donar', href: '/donar' },
+    ],
+    formacion: [
+      { label: 'Formación e investigación', href: '/formacion-e-investigacion' },
+      { label: 'IVUJUS', href: 'https://ivujus.org.ar/' },
+      { label: 'Informes y guías', href: '/recursos' },
+      { label: 'Todas las noticias', href: '/noticias' },
+      { label: 'Archivo de publicaciones', href: '/observatorio' },
     ],
     legal: [
       { label: 'Política de Privacidad', href: '/legal/privacidad' },

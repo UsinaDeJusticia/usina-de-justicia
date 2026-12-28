@@ -85,6 +85,8 @@
    */
   --font-display: var(--font-nunito), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: var(--font-nunito-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Titulares de diario: portada y títulos del pie. */
+  --font-titular: var(--font-newsreader), Georgia, serif;
   /* Alias de compatibilidad: `font-sans`/`font-heading` de las páginas viejas. */
   --font-sans: var(--font-body);
   --font-heading: var(--font-display);

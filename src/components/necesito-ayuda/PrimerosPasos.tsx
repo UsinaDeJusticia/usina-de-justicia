@@ -1,5 +1,5 @@
-// Versión ampliada de los pasos 01/02/03 de src/components/home/QueHacer.tsx
-// (ya aprobados en la Home). Se mantiene el texto base de cada paso y se
+// Versión ampliada de los pasos 01/02/03 que estaban en la portada, con copy
+// ya aprobado. Se mantiene el texto base de cada paso y se
 // agrega un detalle adicional, sostenido por el mismo componente o por las
 // páginas WP reales de "Acompañamiento a las Víctimas" (ver
 // docs/COPY-necesito-ayuda.md para el detalle fuente por fuente).

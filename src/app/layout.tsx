@@ -1,6 +1,6 @@
 import { jsonLdScript } from '@/lib/json-ld'
 import type { Metadata } from 'next'
-import { Nunito, Nunito_Sans } from 'next/font/google'
+import { Newsreader, Nunito, Nunito_Sans } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -22,6 +22,14 @@ const nunitoSans = Nunito_Sans({
   weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-nunito-sans',
+})
+
+// Titulares de la portada (ver `--font-titular` en globals.css).
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  display: 'swap',
+  variable: '--font-newsreader',
 })
 
 export const metadata: Metadata = {
@@ -106,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es-AR" className={`${nunito.variable} ${nunitoSans.variable}`}>
+    <html lang="es-AR" className={`${nunito.variable} ${nunitoSans.variable} ${newsreader.variable}`}>
       <head>
         <script
           type="application/ld+json"

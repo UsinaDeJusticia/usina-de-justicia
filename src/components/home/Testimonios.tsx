@@ -1,11 +1,8 @@
 import Image from 'next/image'
-import Link from 'next/link'
-import { EditorialArrow } from './EditorialArrow'
+import { Cabecera } from './Piezas'
 
 // Portado de design-system/home/Testimonios.jsx. Copy aprobado (nombres,
 // fechas y jurisdicciones no se inventan ni se editan).
-// El JSX de referencia usa un gradiente navy como placeholder de retrato;
-// se reemplaza por un bloque navy SÓLIDO (regla de marca: no gradientes).
 // Regla de contenido vinculante: nombre completo + mes/año del hecho,
 // nunca recortado.
 //
@@ -69,78 +66,32 @@ const testimonios = [
   },
 ]
 
-function initials(nombre: string) {
-  return nombre
-    .split(' ')
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-}
-
 export function Testimonios() {
   return (
-    <section className="py-20 md:py-24 bg-ivory border-t border-grey-200">
-      <div className="max-w-content mx-auto px-4 md:px-10">
-        <div className="max-w-[760px] mb-12">
-          <p className="text-[12px] font-bold tracking-[0.14em] uppercase text-navy-600">Testimonios</p>
-          <h2 className="font-display font-extrabold text-ink text-[clamp(1.875rem,3.2vw,2.75rem)] mt-2.5 mb-3.5">
-            Dar voz a los que ya no la tienen.
-          </h2>
-          <p className="text-body text-grey-700 leading-relaxed">
-            Cada nombre, cada fecha. Porque detrás de cada caso hay una familia que
-            espera una respuesta de la justicia — y una sociedad que no puede mirar
-            para otro lado.
-          </p>
-        </div>
-
-        <ul className="grid grid-cols-2 md:grid-cols-4 gap-[18px] list-none p-0 m-0">
+    <section aria-labelledby="historias-titulo" className="bg-navy-900 text-white">
+      <div className="mx-auto max-w-[1240px] px-4 pb-10 pt-9 md:px-8">
+        <Cabecera
+          id="historias-titulo"
+          titulo="Sus nombres, sus historias"
+          href="/noticias/categoria/historias"
+          enlace="Ver todas las historias"
+          clara
+        />
+        <ul
+          tabIndex={0}
+          aria-label="Personas recordadas"
+          className="flex gap-[18px] overflow-x-auto pb-3 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0"
+        >
           {testimonios.map((t) => (
-            <li key={t.nombre} className="bg-white border border-grey-200">
-              {t.foto ? (
-                <div className="relative aspect-[3/4]">
-                  <Image
-                    src={t.foto}
-                    alt={t.nombre}
-                    fill
-                    sizes="(min-width: 768px) 25vw, 50vw"
-                    className="object-cover"
-                    // Sin efecto hoy (ningún testimonio tiene `foto` todavía —
-                    // pendiente el consentimiento de las familias). Cuando se
-                    // carguen, van a venir ya recortadas a este tamaño; pasar
-                    // por el optimizador de Vercel no aportaría nada y sí
-                    // sumaría transformations (cuota ajustada, ver
-                    // next.config.mjs).
-                    unoptimized
-                  />
-                </div>
-              ) : (
-                <div
-                  className="aspect-[3/4] flex items-center justify-center bg-navy-500 text-white/60 font-display font-bold text-[2.75rem]"
-                  aria-hidden="true"
-                >
-                  {initials(t.nombre)}
-                </div>
-              )}
-              <div className="px-[18px] pt-4 pb-[18px]">
-                <p className="font-display font-bold text-body text-ink leading-tight">{t.nombre}</p>
-                <p className="text-caption text-grey-700 mt-1.5">{t.fecha}</p>
-                <p className="text-[11px] text-grey-600 mt-0.5 uppercase tracking-[0.08em] font-bold">
-                  {t.jurisdiccion}
-                </p>
-              </div>
+            <li key={t.nombre} className="w-[150px] shrink-0 lg:w-auto">
+              {/* Ya vienen recortadas a este tamaño: sin pasar por el optimizador. */}
+              <Image src={t.foto} alt={t.nombre} width={330} height={440} unoptimized className="aspect-[3/4] w-full object-cover" />
+              <p className="mb-1.5 mt-3 font-titular text-[1.1875rem] font-semibold leading-tight">{t.nombre}</p>
+              <p className="text-body-sm leading-snug text-navy-200">{t.fecha}</p>
+              <p className="text-body-sm leading-snug text-navy-200">{t.jurisdiccion}</p>
             </li>
           ))}
         </ul>
-
-        <div className="text-center mt-9">
-          <Link
-            href="/noticias/categoria/historias"
-            className="group inline-flex items-center gap-1.5 text-navy-600 font-bold text-body-sm rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
-          >
-            <span className="underline underline-offset-4">Ver todos los testimonios</span>
-            <EditorialArrow />
-          </Link>
-        </div>
       </div>
     </section>
   )
