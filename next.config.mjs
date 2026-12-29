@@ -282,6 +282,15 @@ const nextConfig = {
         permanent: true,
       },
 
+      // === CAMBIOS DE SLUG DE NOTICIAS ===
+      // Nadia Arrieta: 301 exacto. Las demás reglas permanentes usan 308
+      // (permanent: true). Cambiar el slug en WordPress después del deploy.
+      {
+        source: '/noticias/acompanamos-a-la-familia-de-nadia-arrieta-en-el-juicio-a-su-asesino-pablo-galarza',
+        destination: '/noticias/acompanamos-a-la-familia-de-nadia-arrieta-en-el-juicio-por-su-femicidio',
+        statusCode: 301,
+      },
+
       // === NOTICIAS (consolidación editorial, pre-existente) ===
       { source: '/comunicados', destination: '/noticias/categoria/comunicados', permanent: true },
       { source: '/comunicados/:slug', destination: '/noticias/:slug', permanent: true },
